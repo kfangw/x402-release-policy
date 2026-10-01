@@ -1,0 +1,14 @@
+{
+ "params_hash": "44d2fd8efe28e159934fda12e21372961df8764a9789fd39bbf05c05dbef3271",
+ "code": "redacted",
+ "created_utc": "redacted",
+ "payload": {
+  "b4": {
+   "k": 0,
+   "a": 0.1,
+   "b": 0.8,
+   "tune_mean": 8.819964720458996
+  },
+  "b4_mean": 8.83284729706551
+ }
+}
