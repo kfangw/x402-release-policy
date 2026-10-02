@@ -481,6 +481,6 @@
 | `src/arena/experiments/settlement/voi.py` | 10,678 |
 | `src/arena/experiments/settlement/watch.py` | 4,909 |
 | `src/arena/experiments/statistics.py` | 4,548 |
-| `supplement.pdf` | 385,946 |
+| `supplement.pdf` | 385,971 |
 
-480 files (MANIFEST.md not counted), 41,349,765 bytes.
+480 files (MANIFEST.md not counted), 41,349,790 bytes.
