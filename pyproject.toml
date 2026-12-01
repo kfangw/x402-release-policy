@@ -1,7 +1,8 @@
 [project]
-name = "arena-settlement"
-version = "0.0.1"
-description = "Reproduction code for a settlement-decision study (anonymized for review)."
+name = "x402-release-policy"
+version = "1.0.0"
+description = "Code and data for \"Release Policies for x402 Servers from Declared Rail Constants\" (ACM SAC 2027)."
+license = {text = "MIT"}
 readme = "README.md"
 requires-python = ">=3.11"
 dependencies = [

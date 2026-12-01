@@ -1,0 +1,20 @@
+{
+ "source": "Dune query on base.transactions, sender in the Coinbase facilitator addresses found by a later recount (forty addresses, of which the public 'x402 Facilitators' list names ten) plus the other listed facilitators; queried 2026-10-14. Aggregated transaction and revert counts only; no address, hash or recipient is included.",
+ "windows": {
+  "A_all90d": {
+   "desc": "all facilitators above, 2026-07-02..2026-09-30",
+   "n_tx": 22017282,
+   "n_revert": 2413,
+   "revert_share": 0.00010959572575761168,
+   "n_tx_coinbase40": 21870202
+  },
+  "B_cb90d": {
+   "desc": "Coinbase facilitator, forty addresses, 2025-10-12..2026-01-09",
+   "n_tx": 77137043,
+   "n_revert": 657560,
+   "revert_share": 0.008524568410017998
+  }
+ },
+ "declared_f0": 0.005,
+ "c_w": 0.006
+}

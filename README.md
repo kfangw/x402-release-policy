@@ -1,10 +1,38 @@
-# Reproduction package (anonymized for review)
+# Release Policies for x402 Servers from Declared Rail Constants: code and data
 
-This package holds the model, the policy compiler, the simulators, the
-experiment scripts, the measured halt data and the summary results behind the
-reported tables. It contains no author or institution information. Random seeds
-that look like dates (for example 20260929) are ordinary integers and are kept
+This repository holds the model, the policy compiler, the simulators, the
+experiment scripts, the measured data and the summary results behind the paper
+
+> Hwangwook Kim and Sooyong Park. Release Policies for x402 Servers from Declared
+> Rail Constants. In *Proceedings of the 42nd ACM/SIGAPP Symposium on Applied
+> Computing (SAC '27)*, Gwangju, Republic of Korea, 2027.
+
+`supplement.pdf` is the supplementary material (full proofs and additional
+tables, numbered S1, S2, ...). How to cite: `CITATION.cff`. Random seeds that
+look like dates (for example 20260929) are ordinary integers and are kept
 because changing them would change the results.
+
+## What reproduces what
+
+Table and section numbers are those of the published paper.
+
+| Paper | Reproduced by | Shipped result |
+|---|---|---|
+| Table 3 (rails, flows, rules), Section 5.1 | constants in `src/arena/experiments/settlement/gate.py` (`envs_for`); halt law from `data/halt/` (step 2 below) | `data/halt/gap-histogram.json` |
+| Table 4 (compiled policy minus B4) | steps 1 and 2 below, then `scripts/make_lead_rows.py` (it needs the block sums of steps 1 to 3, of which only the E-outage and E-slow x F2 cells are shipped) | archived mean payoffs per cell in `results_replication/fits/`; `results/archived_blocks/`, `results/reference_b4/` |
+| Section 5.1, B6 (tuned rule that reads the halt state) | `scripts/replication/b6_cell.py` | `results_replication/` |
+| Table 5 and Section 5.3 (wrong constants) | `scripts/wrong_constants.py`, `scripts/run_queue.py` with `scripts/analyze.py`, `scripts/r_cross.py`, `scripts/run_D.py`, `scripts/run_G.py`, `scripts/run_F0.py`, then `scripts/make_wrong_rows.py` | `results/wrong_constants/`, `results/draw_injection/`, `results/r_cross/`, `results/response_records/`, `results/calibration_pilot/`, `results/submission_hazard/` |
+| Table 6 (detail behind Sections 5.2 and 5.3) | as Table 5, plus `scripts/run_E1.py` (B4 from a pilot), `scripts/run_L.py` (misuse answers less), `scripts/replication/analysis/commitment_premium.py` (price of binding), `scripts/run_F4.py` (real score law), `scripts/run_D2.py` (misuse released), `scripts/run_HF.py` (harm weight) | `results/regularized_b4/`, `results/misuse_answer/`, `results/real_label_flow/`, `results/no_channel/`, `results/harm_frontier/` |
+| Proxies for the submission hazard on Base (Section 5.3, Table 6) | counts in `data/x402_amounts/revert_share_recount.json` (description in `data/x402_amounts/README.md`) | the same file |
+| Section 5.4 (today's payment sizes) | `scripts/run_H.py` | `results/exposure_law/` |
+| Table 7 (measured streams) | `scripts/run_E.py`, `scripts/analyze_E.py` with `data/x402_amounts/hist.json` | `results/measured_streams/` |
+| Section 4 (table size, compile and lookup time) | `scripts/measure.py` | `results/compute_cost/result.json` |
+| Supplement tables S23 to S29 | the sections of the same names at the end of this file | as listed there |
+
+Running every experiment from scratch takes days on two cores. Every shipped
+summary can be checked without rerunning the main simulation: the runners under
+`scripts/replication/` rebuild each policy from `results_replication/fits/` and
+compare the replayed mean payoffs with the archived ones.
 
 ## Requirements
 
@@ -36,7 +64,7 @@ move that tree (`scripts/paths.py`).
 | `src/arena/experiments/{statistics,artifacts}.py` | Shared bootstrap and result-envelope helpers |
 | `scripts/*.py` | The added experiments, one script each (see below); `paths.py` holds all locations |
 | `docs/` | Design notes of the exposure-band experiment (`exposure_band.md`), of the regularized small-sample B4 experiment (`regularized_b4.md`), of the calibration and payment-size experiments (`calibration_pilot.md`, `exposure_law.md`) and the specs of the tuning-variation, no-channel, measured-sizes, harm-weight, submission-failure, misuse-answer and real-label-flow experiments (`spec-C.md`, `spec-D2.md`, `spec-E.md`, `spec-HF.md`, `spec-F0.md`, `spec-L.md`, `spec-F4.md`) |
-| `supplement.pdf` | Supplementary material of the submission (anonymized) |
+| `supplement.pdf` | Supplementary material of the paper |
 | `scripts/replication/` | Runners and table generators for the security, transfer, two-threshold (B6) and commitment-premium diagnostics |
 | `data/x402_amounts/` | Histogram of measured x402 payment amounts (`hist.json`), the revert share of facilitator transactions (`revert_share.json`) and a description of their sources (`README.md`) |
 | `data/card_fraud/` | Experiment F4: description of the public card-fraud data set (`README.md`; the raw file `creditcard.csv` is not shipped) and the calibration report of the classifier (`F4_calibration.json`) |
@@ -46,6 +74,8 @@ move that tree (`scripts/paths.py`).
 | `scripts/make_lead_rows.py`, `make_halt_table.py`, `make_wrong_rows.py` | Generators of the main-result, measured-halt and wrong-constants table rows (write to `results/generated/`) |
 | `results_replication/` | Fitted parameters, seeds, sample sizes and archived mean payoffs of the main run per cell (`fits/`), and the security, transfer, B6 and diagnostic result files |
 | `MANIFEST.md` | File list and sizes |
+| `LICENSE`, `LICENSE-data` | Licences of the code and of the data and results |
+| `CITATION.cff` | Citation metadata |
 
 The archived per-cell block sums of the main run (`results/archived_blocks/`, 18 MB) are shipped with their metadata stripped of commit hashes and dates. The per-policy block sums of the wrong-constants experiment (32 MB) are regenerated, not shipped.
 
@@ -147,10 +177,10 @@ Table rows (run after steps 1 to 3; the generators read `results/archived_blocks
 The runners rebuild every policy from `results_replication/fits/` and check the
 replayed mean payoffs against the archived ones. Result files record the
 SHA-256 of the module that produced them (`module_sha256`); the recorded values
-belong to the pre-anonymization files, so they will not match the shipped
-modules of this package.
+belong to the module files as they were at run time, before this package was
+assembled, so they will not match the shipped modules of this package.
 
-## What is anonymized in the result files
+## Redacted fields in the result files
 
 Commit hashes and creation timestamps recorded in the result files were
 replaced by the string `redacted`. Content hashes of parameters (`params_hash`,

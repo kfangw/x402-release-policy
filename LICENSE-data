@@ -1,0 +1,14 @@
+Data and results licence
+
+The files under data/, results/ and results_replication/, and supplement.pdf,
+are licensed under the Creative Commons Attribution 4.0 International licence
+(CC BY 4.0), https://creativecommons.org/licenses/by/4.0/legalcode .
+Copyright (c) 2026 Hwangwook Kim and Sooyong Park.
+
+Code files under data/ (data/halt/collect_batches.py, data/halt/fitted_rail.py)
+are covered by the MIT licence in LICENSE.
+
+The measured data were read from public blockchain records (Base batch-inbox
+postings on Ethereum, Base transactions and USDC transfers) and are shipped as
+aggregates. The public card-fraud data set used by flow F4 is not shipped; see
+data/card_fraud/README.md for its source and terms.

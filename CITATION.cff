@@ -1,0 +1,31 @@
+cff-version: 1.2.0
+message: "If you use this code or data, please cite the paper below."
+title: "Release Policies for x402 Servers from Declared Rail Constants: code and data"
+authors:
+  - family-names: Kim
+    given-names: Hwangwook
+    affiliation: Sogang University
+    orcid: "https://orcid.org/0009-0005-6289-3136"
+  - family-names: Park
+    given-names: Sooyong
+    affiliation: Sogang University
+license: MIT
+repository-code: "https://github.com/kfangw/x402-release-policy"
+preferred-citation:
+  type: conference-paper
+  title: "Release Policies for x402 Servers from Declared Rail Constants"
+  authors:
+    - family-names: Kim
+      given-names: Hwangwook
+    - family-names: Park
+      given-names: Sooyong
+  collection-title: "Proceedings of the 42nd ACM/SIGAPP Symposium on Applied Computing (SAC '27)"
+  conference:
+    name: "The 42nd ACM/SIGAPP Symposium on Applied Computing (SAC '27)"
+    city: Gwangju
+    country: KR
+    date-start: 2027-04-05
+    date-end: 2027-04-09
+  publisher:
+    name: "Association for Computing Machinery"
+  year: 2027

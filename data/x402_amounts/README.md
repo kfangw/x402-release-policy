@@ -61,3 +61,16 @@ The same two windows as above (same address sets and date ranges).
 
 The data do not show whether a reverted payment is submitted again; if the resubmission succeeds, the failure rate of a payment is lower than the revert share. A revert can also have causes that are not a failure of the payment. The two windows differ by a factor of 3 in the revert share.
 
+
+# Recount with all addresses of the largest facilitator (`revert_share_recount.json`)
+
+A later recount (query date 2026-10-14) found forty Coinbase facilitator addresses on Base, of which the dashboard list names ten. Both files above use the ten listed addresses. In window B the ten listed addresses sent 44,276,970 of the forty addresses' 77,137,043 transactions (57%); in window A the thirty other addresses sent 21,870,202 of 22,017,282 transactions of all identified facilitator addresses (99%), and their transfer sizes are not in `hist.json`.
+
+`revert_share_recount.json` has the same format as `revert_share.json` and gives the revert shares with all forty addresses:
+
+| Window key | Transactions | Reverted | Revert share |
+|---|---:|---:|---:|
+| `A_all90d` (2026-07-02 to 2026-09-30) | 22,017,282 | 2,413 | 0.011% |
+| `B_cb90d` (2025-10-12 to 2026-01-09) | 77,137,043 | 657,560 | 0.85% |
+
+These are the two proxies the article reports (Section 5.3, Table 6). In both counts the two windows lie on either side of `c_w` = 0.006. Experiment F0 was run with the window-B value of the ten listed addresses (0.01216147); the article reads that run as a stress scenario with f0 above both recounted proxies. No script reads `revert_share_recount.json`; it records the counts behind the article's numbers.

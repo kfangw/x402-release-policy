@@ -2,7 +2,10 @@
 
 | File | Bytes |
 |---|---:|
-| `README.md` | 25,794 |
+| `CITATION.cff` | 1,061 |
+| `LICENSE` | 1,070 |
+| `LICENSE-data` | 714 |
+| `README.md` | 28,710 |
 | `data/card_fraud/F4_calibration.json` | 2,080 |
 | `data/card_fraud/README.md` | 1,673 |
 | `data/halt/collect-meta.json` | 496 |
@@ -10,9 +13,10 @@
 | `data/halt/fitted_rail.py` | 3,888 |
 | `data/halt/gap-histogram.json` | 328 |
 | `data/halt/gaps.csv` | 4,119,008 |
-| `data/x402_amounts/README.md` | 4,009 |
+| `data/x402_amounts/README.md` | 5,319 |
 | `data/x402_amounts/hist.json` | 300,131 |
 | `data/x402_amounts/revert_share.json` | 549 |
+| `data/x402_amounts/revert_share_recount.json` | 773 |
 | `docs/calibration_pilot.md` | 2,850 |
 | `docs/exposure_band.md` | 4,066 |
 | `docs/exposure_law.md` | 2,157 |
@@ -24,7 +28,7 @@
 | `docs/spec-F4.md` | 11,267 |
 | `docs/spec-HF.md` | 4,708 |
 | `docs/spec-L.md` | 3,985 |
-| `pyproject.toml` | 591 |
+| `pyproject.toml` | 645 |
 | `results/archived_blocks/blocks_E-outage_F1_mid_s7.npz` | 5,942,722 |
 | `results/archived_blocks/blocks_E-outage_F2_mid_s8.npz` | 5,990,117 |
 | `results/archived_blocks/blocks_E-outage_F3_mid_s9.npz` | 5,944,382 |
@@ -64,7 +68,6 @@
 | `results/calibration_pilot/plan/seed_28.json` | 20,109 |
 | `results/calibration_pilot/plan/seed_29.json` | 20,896 |
 | `results/calibration_pilot/plan/seed_30.json` | 20,507 |
-| `results/calibration_pilot/progress.log` | 134,582 |
 | `results/calibration_pilot/run.stdout` | 134,582 |
 | `results/calibration_pilot/summary.json` | 244,741 |
 | `results/calibration_pilot/tests_G.json` | 1,093 |
@@ -81,7 +84,6 @@
 | `results/exposure_law/plan/b4_L3.json` | 1,179 |
 | `results/exposure_law/plan/b4_L4.json` | 1,149 |
 | `results/exposure_law/plan/b4_L5.json` | 1,215 |
-| `results/exposure_law/progress.log` | 1,945 |
 | `results/exposure_law/summary.json` | 35,961 |
 | `results/exposure_law/summary.md` | 9,556 |
 | `results/h_eslow/repro.json` | 519 |
@@ -152,7 +154,6 @@
 | `results/regularized_b4/confirm109/plan/seed_28.json` | 7,360 |
 | `results/regularized_b4/confirm109/plan/seed_29.json` | 7,010 |
 | `results/regularized_b4/confirm109/plan/seed_30.json` | 7,396 |
-| `results/regularized_b4/confirm109/progress.log` | 10,422 |
 | `results/regularized_b4/confirm109/summary.json` | 187,888 |
 | `results/regularized_b4/confirm109/summary.md` | 5,557 |
 | `results/regularized_b4/manifest.json` | 20,999 |
@@ -186,9 +187,7 @@
 | `results/regularized_b4/plan/seed_28.json` | 7,229 |
 | `results/regularized_b4/plan/seed_29.json` | 7,637 |
 | `results/regularized_b4/plan/seed_30.json` | 7,652 |
-| `results/regularized_b4/progress.log` | 12,152 |
 | `results/regularized_b4/repro.json` | 21,141 |
-| `results/regularized_b4/smoke/progress.log` | 1,845 |
 | `results/regularized_b4/smoke/summary.md` | 5,579 |
 | `results/regularized_b4/summary.json` | 187,893 |
 | `results/regularized_b4/summary.md` | 5,739 |
@@ -481,6 +480,6 @@
 | `src/arena/experiments/settlement/voi.py` | 10,678 |
 | `src/arena/experiments/settlement/watch.py` | 4,909 |
 | `src/arena/experiments/statistics.py` | 4,548 |
-| `supplement.pdf` | 385,971 |
+| `supplement.pdf` | 386,915 |
 
-480 files (MANIFEST.md not counted), 41,349,790 bytes.
+479 files (MANIFEST.md not counted), 41,197,686 bytes.
